@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de Recursos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header con 3 secciones: info de la empresa, título y ubicación GPS -->
+    <header>
+        <div class="empresa-info">
+            <h2>Innovatech Solutions</h2>
+            <p>Gestión Inteligente de Recursos Empresariales</p>
+        </div>
+        <h1>Control de Recursos</h1>
+        <!-- Este div se actualiza dinámicamente con las coordenadas del usuario desde JS -->
+        <div id="ubicacion-info">Habilitar ubicación</div>
+    </header>
+
+    <!-- Imagen de portada con texto superpuesto usando posicionamiento absoluto en CSS -->
+    <div class="imagen-tienda">
+        <img src="img/TiendaTecnologia.jpg" alt="Tienda de tecnología">
+        <div class="texto-imagen">
+            <h2>Gestión de Recursos</h2>
+            <p>Administra equipos de forma eficiente</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- Panel principal con las dos columnas de arrastre -->
+        <div id="panel">
+
+            <!-- Columna izquierda: recursos disponibles -->
+            <div class="columna" id="col-disponible">
+                <h2>Disponible</h2>
+                <!-- Zona de drop donde el JS inserta y mueve las cards de recursos -->
+                <div id="zona-disponible" class="zona-drop"></div>
+            </div>
+
+            <!-- Columna derecha: recursos actualmente en uso -->
+            <div class="columna" id="col-en-uso">
+                <h2>En Uso</h2>
+                <!-- Igual que la anterior, el JS controla qué cards hay aquí -->
+                <div id="zona-en-uso" class="zona-drop"></div>
+            </div>
+        </div>
+
+        <!-- Mapa de Google Maps embebido, el src del iframe se actualiza desde JS con la ubicación real -->
+        <div id="mapa-contenedor">
+            <h3>Ubicación</h3>
+            <iframe></iframe>
+            <p class="mapa-info">Ubicación en tiempo real</p>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Canvas donde se dibuja el gráfico de burbujas que representa los recursos en uso -->
+        <div id="canvas-contenedor">
+            <h3>Recursos en uso</h3>
+            <canvas id="grafico" width="400" height="150"></canvas>
+        </div>
+
+        <!-- Información de contacto de la empresa -->
+        <div class="empresa-footer">
+            <p>2026 Innovatech Solutions</p>
+            <p>Contacto: 320 735 3364</p>
+        </div>
+    </footer>
+
+    <!-- Script al final del body para que el DOM esté listo cuando se ejecute -->
+    <script src="script.js"></script>
+</body>
+</html>
